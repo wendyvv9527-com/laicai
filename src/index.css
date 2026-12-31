@@ -1,0 +1,196 @@
+@import "tailwindcss";
+
+:root {
+  --temple-ebony: #f6efe1;
+  --temple-wood: #efe4ce;
+  --temple-lacquer: #e6d6ba;
+  --temple-vermilion: #b82b22;
+  --temple-vermilion-deep: #961e17;
+  --temple-gold: #b88228;
+  --temple-gold-bright: #d9a441;
+  --temple-ink: #2a1b12;
+  --temple-paper: #fbf5e8;
+  --temple-paper-edge: #e3d0ac;
+  --temple-mist: #6a4e38;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+    background-color: #f6efe1;
+    color: #2a1b12;
+  }
+}
+
+.font-calligraphy {
+  font-family: "Ma Shan Zheng", "KaiTi", "STKaiti", "Noto Serif SC", serif;
+}
+
+.font-serif-cn {
+  font-family: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+}
+
+/* Rice paper subtle woven grain for fortune scrolls */
+.xuan-paper {
+  background-color: var(--temple-paper);
+  background-image:
+    radial-gradient(ellipse at 20% 10%, rgba(255, 252, 244, 0.85), transparent 60%),
+    radial-gradient(ellipse at 85% 90%, rgba(206, 178, 128, 0.32), transparent 60%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(120, 92, 56, 0.025) 0px,
+      rgba(120, 92, 56, 0.025) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+}
+
+/* Subtle warm ivory panel with antique gold hairline */
+.temple-panel {
+  background: linear-gradient(180deg, rgba(253, 249, 240, 0.94) 0%, rgba(244, 234, 214, 0.96) 100%);
+  border: 1px solid rgba(184, 130, 40, 0.32);
+  box-shadow: 0 18px 44px rgba(106, 72, 34, 0.12);
+}
+
+.writing-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+}
+
+/* Ambient candle flicker */
+@keyframes candleFlicker {
+  0%, 100% { opacity: 0.86; transform: scale(1); }
+  25% { opacity: 0.98; transform: scale(1.04, 1.08); }
+  50% { opacity: 0.78; transform: scale(0.96, 0.94); }
+  75% { opacity: 0.94; transform: scale(1.02, 1.05); }
+}
+
+.animate-candle {
+  animation: candleFlicker 2.8s ease-in-out infinite;
+}
+
+/* Gentle lantern sway */
+@keyframes lanternSway {
+  0%, 100% { transform: rotate(-1.5deg); }
+  50% { transform: rotate(1.5deg); }
+}
+
+.animate-lantern {
+  transform-origin: top center;
+  animation: lanternSway 5.5s ease-in-out infinite;
+}
+
+/* Incense ember pulse */
+@keyframes emberGlow {
+  0%, 100% { opacity: 0.82; filter: brightness(1); }
+  50% { opacity: 1; filter: brightness(1.35); }
+}
+
+.animate-ember {
+  animation: emberGlow 1.9s ease-in-out infinite;
+}
+
+/* Bowing ritual gentle motion */
+@keyframes bowRitual {
+  0% { transform: translateY(0) scale(1); }
+  18% { transform: translateY(10px) scale(0.985); }
+  33% { transform: translateY(0) scale(1); }
+  52% { transform: translateY(10px) scale(0.985); }
+  66% { transform: translateY(0) scale(1); }
+  85% { transform: translateY(10px) scale(0.985); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+.animate-bow {
+  animation: bowRitual 2.4s cubic-bezier(0.37, 0, 0.63, 1) forwards;
+}
+
+/* Fortune stick cylinder shaking */
+@keyframes qianShake {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  12% { transform: rotate(-6deg) translateY(-4px); }
+  25% { transform: rotate(6.5deg) translateY(-8px); }
+  38% { transform: rotate(-5.5deg) translateY(-3px); }
+  50% { transform: rotate(5deg) translateY(-10px); }
+  63% { transform: rotate(-4.5deg) translateY(-4px); }
+  75% { transform: rotate(4deg) translateY(-6px); }
+  88% { transform: rotate(-2deg) translateY(-2px); }
+}
+
+.animate-qian-shake {
+  transform-origin: bottom center;
+  animation: qianShake 0.65s ease-in-out infinite;
+}
+
+/* Drawn bamboo stick rising */
+@keyframes stickRise {
+  0% { opacity: 0; transform: translateY(36px) rotate(-3deg); }
+  60% { opacity: 1; transform: translateY(-10px) rotate(1deg); }
+  100% { opacity: 1; transform: translateY(0) rotate(0deg); }
+}
+
+.animate-stick-rise {
+  animation: stickRise 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Fortune scroll unfurl */
+@keyframes scrollReveal {
+  0% { opacity: 0; transform: translateY(18px) scale(0.97); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.animate-scroll-reveal {
+  animation: scrollReveal 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Jiaobei moon block toss */
+@keyframes jiaobeiTossLeft {
+  0% { transform: translateY(0) rotate(0deg) scale(1); }
+  35% { transform: translateY(-56px) rotate(-220deg) scale(1.08); }
+  70% { transform: translateY(6px) rotate(-350deg) scale(0.98); }
+  85% { transform: translateY(-8px) rotate(-368deg) scale(1); }
+  100% { transform: translateY(0) rotate(-360deg) scale(1); }
+}
+
+@keyframes jiaobeiTossRight {
+  0% { transform: translateY(0) rotate(0deg) scale(1); }
+  35% { transform: translateY(-64px) rotate(240deg) scale(1.08); }
+  70% { transform: translateY(4px) rotate(352deg) scale(0.98); }
+  85% { transform: translateY(-6px) rotate(365deg) scale(1); }
+  100% { transform: translateY(0) rotate(360deg) scale(1); }
+}
+
+.animate-block-left {
+  animation: jiaobeiTossLeft 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-block-right {
+  animation: jiaobeiTossRight 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Stamp thud */
+@keyframes stampSlam {
+  0% { opacity: 0; transform: scale(1.8) rotate(-14deg); }
+  65% { opacity: 1; transform: scale(0.94) rotate(-6deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-6deg); }
+}
+
+.animate-stamp {
+  animation: stampSlam 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-candle,
+  .animate-lantern,
+  .animate-ember,
+  .animate-bow,
+  .animate-qian-shake,
+  .animate-stick-rise,
+  .animate-scroll-reveal,
+  .animate-block-left,
+  .animate-block-right,
+  .animate-stamp {
+    animation: none !important;
+  }
+}
