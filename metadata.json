@@ -1,6 +1,0 @@
-{
-  "name": "城隍庙 · 财神灵签",
-  "description": "赛博拜财神爷求签体验：跨槛入庙、燃香叩拜、诚心许愿、摇筒抽签与掷筊解意。",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
